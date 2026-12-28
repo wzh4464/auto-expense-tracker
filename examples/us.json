@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "accounts": {
+    "Wallet": {"type": "cash", "currency": "USD"},
+    "Card": {"type": "credit", "currency": "USD"}
+  },
+  "categories": {"Food": ["Coffee", "Lunch"], "Transport": ["Transit", "Taxi"]},
+  "merchant_mapping": {"Example Cafe": {"category": "Food", "subcategory": "Coffee"}},
+  "keyword_rules": {
+    "coffee|latte": {"category": "Food", "subcategory": "Coffee"},
+    "taxi|cab": {"category": "Transport", "subcategory": "Taxi"}
+  }
+}

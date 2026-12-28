@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "accounts": {
+    "Wallet": {"type": "cash", "currency": "HKD"},
+    "Card": {"type": "credit", "currency": "HKD"}
+  },
+  "categories": {"餐飲": ["咖啡", "午餐"], "交通": ["地鐵", "的士"]},
+  "merchant_mapping": {"Example Cafe": {"category": "餐飲", "subcategory": "咖啡"}},
+  "keyword_rules": {
+    "coffee|咖啡": {"category": "餐飲", "subcategory": "咖啡"},
+    "mtr|地鐵": {"category": "交通", "subcategory": "地鐵"},
+    "taxi|的士": {"category": "交通", "subcategory": "的士"}
+  }
+}

@@ -1,5 +1,10 @@
 # Auto Expense Tracker - System Architecture
 
+> This document preserves the original design proposals. The
+> [review guide](review.md) describes the implemented local CLI, Tesseract
+> and Vision backends, optional local model, merchant rules and MOZE integration.
+> The training pipeline described below is not implemented.
+
 ## Overview
 
 The Auto Expense Tracker is a photo-to-expense automation system that processes receipt images and generates MOZE app URLs for seamless expense recording.
@@ -53,7 +58,7 @@ graph TB
 ### Core Components
 
 | Component | Technology | Rationale |
-|-----------|------------|-----------|
+| ----------- | ------------ | ----------- |
 | **OCR Engine** | Google ML Kit | Cross-platform, free tier, offline capable |
 | **PDF Processing** | pdfplumber + PyPDF2 | Handles both text and table extraction |
 | **AI Processing** | OpenAI GPT-4o-mini | Cost-effective, structured output |
@@ -137,7 +142,7 @@ class AIProcessor:
 **Performance Comparison**:
 
 | Engine | Speed | Accuracy | Cost | Offline |
-|--------|-------|----------|------|---------|
+| -------- | ------- | ---------- | ------ | --------- |
 | GPT-4o-mini | 2s | 95% | $0.02 | ❌ |
 | Claude-3-haiku | 1.5s | 93% | $0.015 | ❌ |
 | Phi-3-mini | 5s | 85% | Free | ✅ |
@@ -202,17 +207,17 @@ class QueueProcessor:
 
 ### MOZE URL
 
-```python
-@dataclass
-class MOZETransaction:
-    action: str  # "expense", "income", "transfer"
-    amount: Decimal
-    account: str
-    subcategory: str
-    optional_params: Dict[str, Any] = field(default_factory=dict)
+The current [MOZE integrator](../src/core/moze_integrator.py) uses `moze://`
+by default. The older `moze3` format requires explicit opt-in.
 
-    def to_url(self) -> str:
-        return f"moze3://{self.action}?{urlencode(self.params)}"
+```python
+from src.core.moze_integrator import MOZEIntegrator
+
+moze = MOZEIntegrator()
+url = moze.build_preview_url({
+    "amount": "19.90", "account": "Wallet", "subcategory": "Coffee"
+})
+assert moze.validate_url(url)
 ```
 
 ## Configuration System
@@ -292,7 +297,7 @@ class MOZETransaction:
 ## Performance Requirements
 
 | Metric | Target | Measurement |
-|--------|--------|-------------|
+| -------- | -------- | ------------- |
 | **Image Processing** | <3 seconds | End-to-end pipeline |
 | **OCR Accuracy** | >85% | Amount extraction |
 | **AI Extraction** | >90% | Required fields |
